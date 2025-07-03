@@ -158,10 +158,16 @@ if st.session_state["場所名稱_鎖定"] and st.session_state["品牌區段_�
     st.subheader("重量設定與量測資料")
 
     with st.form("量測表單"):
-        重量設定 = st.number_input("本次量測重量 (kg)", min_value=0.0, key="重量設定_input")
-        角度 = st.number_input("角度 (度)", min_value=0.0, key="角度_input")
-        拉力 = st.number_input("對應拉力 (kg)", min_value=0.0, key="拉力_input")
-        標註 = st.text_input("文字標註（可留空）", key="標註_input")
+        col1, col2, col3, col4 = st.columns([1, 1, 1, 2])  # 前三欄均等，標註加寬
+
+        with col1:
+            重量設定 = st.number_input("重量 (kg)", min_value=0.0, key="重量設定_input")
+        with col2:
+            角度 = st.number_input("角度 (度)", min_value=0.0, key="角度_input")
+        with col3:
+            拉力 = st.number_input("拉力 (kg)", min_value=0.0, key="拉力_input")
+        with col4:
+            標註 = st.text_input("標註", key="標註_input")
 
         submitted = st.form_submit_button("新增本次角度與拉力資料")
         if submitted:
